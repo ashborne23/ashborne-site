@@ -987,6 +987,11 @@
       align-items: start;
     }
 
+    /* Anchor target for #contact — offsets the fixed nav */
+    .contact-anchor {
+      scroll-margin-top: 110px;
+    }
+
     .contact-headline {
       font-family: 'Cinzel', serif;
       font-size: clamp(28px, 3.5vw, 48px);
@@ -1310,6 +1315,7 @@
       .team-grid { grid-template-columns: repeat(3, 1fr); }
       .about { gap: 60px; }
       .contact { gap: 60px; }
+      .contact-anchor { scroll-margin-top: 96px; }
       .hero-scroll { left: 40px; }
       .intel-grid { grid-template-columns: 1fr; }
     }
@@ -1345,6 +1351,7 @@
       .team-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }
       .approach-body { grid-template-columns: 1fr; gap: 40px; }
       .contact { grid-template-columns: 1fr; gap: 56px; }
+      .contact-anchor { scroll-margin-top: 88px; }
       .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
       .stat-number { font-size: 34px; word-break: break-word; }
       footer { flex-direction: column; gap: 24px; text-align: center; }
@@ -1780,7 +1787,7 @@
   <div class="divider"></div>
 
   <!-- CONTACT -->
-  <section class="contact dark-section" id="contact">
+  <section class="contact dark-section" id="coverage">
       <div class="coverage-block">
         <div class="section-eyebrow">Where We Work</div>
         <p class="coverage-intro">Search and market mapping across five regions — wherever the mandate takes us.</p>
@@ -2217,7 +2224,7 @@
         </div>
       </div>
 
-    <div>
+    <div id="contact" class="contact-anchor">
       <div class="section-eyebrow">Get in Touch</div>
       <h2 class="contact-headline">Begin a conversation.</h2>
       <p class="contact-body">Every engagement begins with a conversation — no obligation, no process. If you are facing a leadership challenge, we would be glad to listen.</p>
