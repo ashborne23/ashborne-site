@@ -289,6 +289,30 @@ textarea{min-height:120px;resize:vertical}
 .hero,.phero,.contact{position:relative;overflow:hidden}
 .hero>.wrap,.phero>.wrap,.contact>.wrap{position:relative;z-index:1}
 .contact .topo{height:100%;opacity:.55}
+.article{max-width:760px;margin:0 auto}
+.article .meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:14.5px;margin-top:22px}
+.article .meta b{color:var(--sage);font-weight:600}
+.prose-a{font-size:18px;line-height:1.75}
+.prose-a p{margin:0 0 20px}
+.prose-a h2{font-size:clamp(28px,3vw,38px);margin:48px 0 16px}
+.prose-a ul,.prose-a ol{margin:0 0 22px;padding-left:22px}
+.prose-a li{margin-bottom:10px}
+.prose-a li::marker{color:var(--sage)}
+.prose-a strong{color:#F8F6F2;font-weight:600}
+.tbl{overflow-x:auto;margin:8px 0 28px;border:1px solid var(--line);border-radius:16px}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;font-size:15.5px;line-height:1.5}
+.tbl th,.tbl td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:400 18px "Libre Caslon Text",Georgia,serif;color:#F8F6F2}
+.tbl td:first-child{color:var(--sage);font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.acard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;text-decoration:none;transition:transform .35s,box-shadow .35s}
+.acard:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(0,0,0,.6)}
+.acard small{color:var(--sage);font-weight:600;font-size:14px}
+.acard h3{font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(26px,2.8vw,36px);margin:10px 0 10px;line-height:1.12}
+.acard p{color:var(--muted);max-width:60ch}
+.acard .go{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.acard .go svg{transition:transform .3s}.acard:hover .go svg{transform:translateX(5px)}
+@media(max-width:700px){.acard{grid-template-columns:minmax(0,1fr)}}
 .bgsw{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:#14243d;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);align-items:center}
 .bgsw span{color:#c4ccd8;font-size:13px;padding:0 8px 0 10px}
 .bgsw button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#F3F0EA;font:600 14px Inter,sans-serif;cursor:pointer}
@@ -302,7 +326,7 @@ textarea{min-height:120px;resize:vertical}
 <a class="brand" href="#top" aria-label="Ashborne Partners home"><b>ASHBORNE</b><span>PARTNERS</span></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="nav" id="nav" aria-label="Main">
-<a href="#software">Software</a><a href="practice-it-services.html">Services</a><a href="#process">How we search</a><a href="#searches">Track record</a><a href="#faq">FAQ</a>
+<a href="#software">Software</a><a href="practice-it-services.html">Services</a><a href="#process">How we search</a><a href="#searches">Track record</a><a href="insights.html">Insights</a><a href="#faq">FAQ</a>
 <a class="btn" href="#contact">Start a search</a>
 </nav></div></header>
 <main id="main">
@@ -375,6 +399,7 @@ textarea{min-height:120px;resize:vertical}
 <ul class="pills rv"><li>Artificial intelligence</li><li>B2B SaaS</li><li>IT services and outsourcing</li><li>Technology and management consulting</li><li>Digital engineering and systems integration</li><li>Cloud and data infrastructure</li><li>Cybersecurity</li><li>Fintech and banking technology</li><li>Enterprise software</li></ul>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap"><span class="kick">Insights</span><h2>Thinking on revenue leadership.</h2><div style="margin-top:36px;display:grid;gap:16px"><a class="acard" href="insight-cro-or-vp-sales.html"><div><small>Software and services · 7 min read</small><h3>CRO or VP of Sales: which one does your company need?</h3><p>Two titles that are often used as if they mean the same thing. They do not, and hiring the wrong one costs a year.</p></div><span class="go">Read <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div><div class="cta"><a class="btn ghost" href="insights.html">All insights <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></section>
 <section class="band" id="faq" style="padding-top:0"><div class="wrap">
 <div class="rv"><span class="kick">FAQ</span><h2>Questions clients ask us.</h2></div>
 <div class="faq"><details open><summary>What does Ashborne Partners do?</summary><p>We are an executive search firm for revenue and go-to-market leadership. We recruit Chief Revenue Officers, VP Sales, enterprise account executives, client partners, vertical heads, marketing leaders, solutions consultants and RevOps leaders for AI, SaaS, IT services and consulting firms, mainly in North America.</p></details><details><summary>Who do you work with?</summary><p>Founders, CEOs, CROs and investors at venture-backed and growth-stage AI and SaaS companies, and leadership teams at IT services and consulting firms building their sales, client partner and pre-sales teams.</p></details><details><summary>How do you charge?</summary><p>A 20% contingency fee. You pay only when you hire. There is no retainer to start a search. Advisory work such as market mapping or compensation benchmarking is scoped and priced separately.</p></details><details><summary>How long does a search take?</summary><p>Most leadership searches are planned for six to ten weeks from calibration to signed offer, with a first shortlist in about three weeks. Individual contributor hires such as enterprise AEs are usually faster.</p></details><details><summary>How do you reach people who are not looking?</summary><p>The best revenue leaders are rarely on the market. We map every company where your future hire could be working today and approach them directly and discreetly, with a specific reason your role is worth a conversation.</p></details><details><summary>Is the search confidential?</summary><p>Yes. Replacement searches and searches for roles that have not been announced are run without naming you until a candidate has been screened and agrees to a confidential conversation.</p></details></div>
@@ -400,7 +425,7 @@ textarea{min-height:120px;resize:vertical}
 <address>Ashborne Partners Inc.<br>30 N Gould St Ste N, Sheridan, WY 82801, USA<br><a href="mailto:hello@ashbornepartners.co.in">hello@ashbornepartners.co.in</a><br><a href="tel:+14848697721">+1 (484) 869-7721</a></address></div>
 <div><h2>Software</h2><ul><li><a href="practice-cro.html">CRO &amp; Revenue Leadership</a></li><li><a href="practice-vp-sales.html">VP Sales &amp; Sales Leadership</a></li><li><a href="practice-enterprise-ae.html">Enterprise AE &amp; Go-To-Market</a></li><li><a href="practice-marketing.html">Marketing Leadership</a></li><li><a href="practice-solutions-consulting.html">Solutions Consulting &amp; Sales Engineering</a></li><li><a href="practice-revops.html">RevOps &amp; Sales Operations</a></li></ul></div>
 <div><h2>Services and advisory</h2><ul><li><a href="practice-it-services.html">IT Services &amp; Consulting</a></li><li><a href="practice-advisory.html">Leadership Advisory</a></li></ul></div>
-<div><h2>Firm</h2><ul><li><a href="index.html#process">How we search</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="https://www.linkedin.com/company/ashborne-partners-inc/" rel="noopener">LinkedIn</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+<div><h2>Firm</h2><ul><li><a href="index.html#process">How we search</a></li><li><a href="insights.html">Insights</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="https://www.linkedin.com/company/ashborne-partners-inc/" rel="noopener">LinkedIn</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
 </div>
 <p class="big" aria-hidden="true">Ashborne</p>
 <div class="legal"><span>&copy; 2026 Ashborne Partners Inc. All rights reserved.</span><span>Executive search for revenue leadership in AI, SaaS, IT services and consulting.</span></div></footer>
