@@ -284,6 +284,11 @@ textarea{min-height:120px;resize:vertical}
 :is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .sc-card{background:#1b3054}
 :is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .world.sv h3,:is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .world.sv{color:#14243d}
 :is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .box .ic svg{stroke:#e3ebe2}
+.topo{position:absolute;left:0;right:0;bottom:0;width:100%;height:72%;z-index:0;pointer-events:none}
+.topo path{fill:none;stroke:#8FA68E;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hero,.phero,.contact{position:relative;overflow:hidden}
+.hero>.wrap,.phero>.wrap,.contact>.wrap{position:relative;z-index:1}
+.contact .topo{height:100%;opacity:.55}
 .bgsw{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:#14243d;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);align-items:center}
 .bgsw span{color:#c4ccd8;font-size:13px;padding:0 8px 0 10px}
 .bgsw button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#F3F0EA;font:600 14px Inter,sans-serif;cursor:pointer}
@@ -301,7 +306,7 @@ textarea{min-height:120px;resize:vertical}
 <a class="btn" href="#contact">Start a search</a>
 </nav></div></header>
 <main id="main">
-<section class="band hero" id="top"><div class="wrap">
+<section class="band hero" id="top"><svg class="topo" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true" data-p="1050" data-o="0"></svg><div class="wrap">
 <div>
 <h1>Executive search for your next <span class="rot" id="rot" data-words='[&quot;Chief Revenue Officer.&quot;, &quot;VP of Sales.&quot;, &quot;Client Partner.&quot;, &quot;Vertical Head.&quot;, &quot;Enterprise AE.&quot;, &quot;CMO.&quot;, &quot;Head of Pre-Sales.&quot;]'><i>Chief Revenue Officer.</i></span></h1>
 <p class="lead">Revenue and go-to-market leaders for AI, SaaS, IT services and consulting firms. Matched to your stage, assessed on evidence, delivered as a shortlist you can act on.</p>
@@ -374,7 +379,7 @@ textarea{min-height:120px;resize:vertical}
 <div class="rv"><span class="kick">FAQ</span><h2>Questions clients ask us.</h2></div>
 <div class="faq"><details open><summary>What does Ashborne Partners do?</summary><p>We are an executive search firm for revenue and go-to-market leadership. We recruit Chief Revenue Officers, VP Sales, enterprise account executives, client partners, vertical heads, marketing leaders, solutions consultants and RevOps leaders for AI, SaaS, IT services and consulting firms, mainly in North America.</p></details><details><summary>Who do you work with?</summary><p>Founders, CEOs, CROs and investors at venture-backed and growth-stage AI and SaaS companies, and leadership teams at IT services and consulting firms building their sales, client partner and pre-sales teams.</p></details><details><summary>How do you charge?</summary><p>A 20% contingency fee. You pay only when you hire. There is no retainer to start a search. Advisory work such as market mapping or compensation benchmarking is scoped and priced separately.</p></details><details><summary>How long does a search take?</summary><p>Most leadership searches are planned for six to ten weeks from calibration to signed offer, with a first shortlist in about three weeks. Individual contributor hires such as enterprise AEs are usually faster.</p></details><details><summary>How do you reach people who are not looking?</summary><p>The best revenue leaders are rarely on the market. We map every company where your future hire could be working today and approach them directly and discreetly, with a specific reason your role is worth a conversation.</p></details><details><summary>Is the search confidential?</summary><p>Yes. Replacement searches and searches for roles that have not been announced are run without naming you until a candidate has been screened and agrees to a confidential conversation.</p></details></div>
 </div></section>
-<section class="band dark contact" id="contact"><div class="wrap">
+<section class="band dark contact" id="contact"><svg class="topo" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true" data-p="300" data-o="4"></svg><div class="wrap">
 <div class="rv"><span class="kick">Contact</span><h2>Start a confidential search</h2>
 <p class="lead">Tell us about the role. We reply within one business day, and the first conversation is about whether we are the right firm for it.</p>
 <ul class="direct"><li><small>Email</small><a href="mailto:hello@ashbornepartners.co.in">hello@ashbornepartners.co.in</a></li><li><small>Phone, US</small><a href="tel:+14848697721">+1 (484) 869-7721</a></li><li><small>Fee</small>A 20% contingency fee. You pay only when you hire.</li></ul></div>
@@ -409,6 +414,10 @@ const hdr=document.querySelector('.hdr');addEventListener('scroll',()=>hdr.class
 const menu=document.querySelector('.menu'),nav=document.getElementById('nav');
 if(menu&&nav){menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}})}
 if(reduce)for(const a of document.querySelectorAll('animateMotion'))a.remove();
+/* contour lines */
+for(const svg of document.querySelectorAll('svg.topo')){const N=+svg.dataset.n||14,off=+svg.dataset.o||0,peak=+svg.dataset.p||1000;let h='';for(let i=0;i<N;i++)h+=`<path stroke-opacity="${(.1+.55*i/N).toFixed(2)}"/>`;svg.innerHTML=h;const ps=[...svg.children];let run=true;
+const draw=t=>{ps.forEach((p,i)=>{let d='';for(let x=0;x<=1440;x+=24){const y=110+i*(380/N)+Math.sin(x/210+t*.0005+i*.5+off)*26*(1-i/N/1.5)+Math.sin(x/90-t*.0003+i+off)*8-Math.exp(-(((x-peak)/260)**2))*(95-i*4);d+=(x?'L':'M')+x+' '+y.toFixed(1)}p.setAttribute('d',d)})};
+draw(0);if(!reduce){new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(svg);const loop=t=>{if(run)draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
 /* rotating role */
 const rot=document.getElementById('rot');
 if(rot&&!reduce){const words=JSON.parse(rot.dataset.words);let wi=0;setInterval(()=>{wi=(wi+1)%words.length;const old=rot.firstElementChild;const n=document.createElement('i');n.textContent=words[wi];n.style.cssText='position:absolute;top:0;left:0;transform:translateY(105%)';rot.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{old.style.transform='translateY(-105%)';n.style.transform='translateY(0)'}));setTimeout(()=>{old.remove();n.style.position=''},800)},2600)}

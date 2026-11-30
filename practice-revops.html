@@ -284,6 +284,11 @@ textarea{min-height:120px;resize:vertical}
 :is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .sc-card{background:#1b3054}
 :is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .world.sv h3,:is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .world.sv{color:#14243d}
 :is([data-bg=navy],[data-bg=dsage],[data-bg=olive]) .box .ic svg{stroke:#e3ebe2}
+.topo{position:absolute;left:0;right:0;bottom:0;width:100%;height:72%;z-index:0;pointer-events:none}
+.topo path{fill:none;stroke:#8FA68E;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hero,.phero,.contact{position:relative;overflow:hidden}
+.hero>.wrap,.phero>.wrap,.contact>.wrap{position:relative;z-index:1}
+.contact .topo{height:100%;opacity:.55}
 .bgsw{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:#14243d;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);align-items:center}
 .bgsw span{color:#c4ccd8;font-size:13px;padding:0 8px 0 10px}
 .bgsw button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#F3F0EA;font:600 14px Inter,sans-serif;cursor:pointer}
@@ -301,7 +306,7 @@ textarea{min-height:120px;resize:vertical}
 <a class="btn" href="index.html#contact">Start a search</a>
 </nav></div></header>
 <main id="main">
-<section class="band phero"><div class="wrap">
+<section class="band phero"><svg class="topo" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true" data-p="1100" data-o="2"></svg><div class="wrap">
 <div><p class="crumb"><a href="index.html">Home</a> / Software / RevOps &amp; Sales Operations</p>
 <h1>RevOps and sales operations recruiting for AI and SaaS</h1><p class="lead">The operators who give revenue teams their systems, their data and the forecasting discipline leadership relies on.</p>
 <div class="cta"><a class="btn" href="#contact">Start a confidential search <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn ghost" href="#roles">Roles we place</a></div></div>
@@ -340,7 +345,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="band" id="faq"><div class="wrap"><div class="rv"><span class="kick">FAQ</span><h2>Common questions.</h2></div><div class="faq"><details open><summary>When should we hire RevOps?</summary><p>Usually around the time you have more than one sales team or more than about ten quota carriers, or as soon as the forecast becomes a weekly argument.</p></details><details><summary>Should RevOps report to the CRO or the CFO?</summary><p>Most SaaS companies place RevOps under the CRO, with a close working line to finance. What matters more is that both leaders trust the numbers it produces.</p></details><details><summary>How do you charge?</summary><p>A 20% contingency fee. You pay only when you hire.</p></details></div></div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap"><div class="rv"><span class="kick">More practices</span><h2>Other practice areas.</h2></div><div class="grid4"><a class="pc" href="practice-cro.html"><small>Software</small><h3>CRO &amp; Revenue Leadership</h3><p>The leader who owns the number, the forecast and every team that touches revenue.</p><span class="go">Explore <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pc" href="practice-vp-sales.html"><small>Software</small><h3>VP Sales &amp; Sales Leadership</h3><p>Sales leaders who hire well, coach hard and make the number repeatable.</p><span class="go">Explore <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pc" href="practice-enterprise-ae.html"><small>Software</small><h3>Enterprise AE &amp; Go-To-Market</h3><p>Enterprise sellers who multi-thread, run long cycles and close large deals.</p><span class="go">Explore <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pc" href="practice-marketing.html"><small>Software</small><h3>Marketing Leadership</h3><p>Marketing leaders measured on pipeline and revenue, not activity.</p><span class="go">Explore <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></section>
-<section class="band dark contact" id="contact"><div class="wrap">
+<section class="band dark contact" id="contact"><svg class="topo" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true" data-p="300" data-o="4"></svg><div class="wrap">
 <div class="rv"><span class="kick">Contact</span><h2>Start a confidential search</h2>
 <p class="lead">Tell us about the role. We reply within one business day, and the first conversation is about whether we are the right firm for it.</p>
 <ul class="direct"><li><small>Email</small><a href="mailto:hello@ashbornepartners.co.in">hello@ashbornepartners.co.in</a></li><li><small>Phone, US</small><a href="tel:+14848697721">+1 (484) 869-7721</a></li><li><small>Fee</small>A 20% contingency fee. You pay only when you hire.</li></ul></div>
@@ -375,6 +380,10 @@ const hdr=document.querySelector('.hdr');addEventListener('scroll',()=>hdr.class
 const menu=document.querySelector('.menu'),nav=document.getElementById('nav');
 if(menu&&nav){menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}})}
 if(reduce)for(const a of document.querySelectorAll('animateMotion'))a.remove();
+/* contour lines */
+for(const svg of document.querySelectorAll('svg.topo')){const N=+svg.dataset.n||14,off=+svg.dataset.o||0,peak=+svg.dataset.p||1000;let h='';for(let i=0;i<N;i++)h+=`<path stroke-opacity="${(.1+.55*i/N).toFixed(2)}"/>`;svg.innerHTML=h;const ps=[...svg.children];let run=true;
+const draw=t=>{ps.forEach((p,i)=>{let d='';for(let x=0;x<=1440;x+=24){const y=110+i*(380/N)+Math.sin(x/210+t*.0005+i*.5+off)*26*(1-i/N/1.5)+Math.sin(x/90-t*.0003+i+off)*8-Math.exp(-(((x-peak)/260)**2))*(95-i*4);d+=(x?'L':'M')+x+' '+y.toFixed(1)}p.setAttribute('d',d)})};
+draw(0);if(!reduce){new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(svg);const loop=t=>{if(run)draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
 /* rotating role */
 const rot=document.getElementById('rot');
 if(rot&&!reduce){const words=JSON.parse(rot.dataset.words);let wi=0;setInterval(()=>{wi=(wi+1)%words.length;const old=rot.firstElementChild;const n=document.createElement('i');n.textContent=words[wi];n.style.cssText='position:absolute;top:0;left:0;transform:translateY(105%)';rot.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{old.style.transform='translateY(-105%)';n.style.transform='translateY(0)'}));setTimeout(()=>{old.remove();n.style.position=''},800)},2600)}
