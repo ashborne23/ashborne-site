@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#16294a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 /* VOICE  confident, modern, founder-friendly; a senior firm that moves fast
    IDEA   a live shortlist: roles keep changing, profiles shuffle, two markets side by side
@@ -317,8 +318,188 @@ textarea{min-height:120px;resize:vertical}
 .bgsw span{color:#c4ccd8;font-size:13px;padding:0 8px 0 10px}
 .bgsw button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#F3F0EA;font:600 14px Inter,sans-serif;cursor:pointer}
 .bgsw button[aria-pressed=true]{background:#F8F6F2;color:#14243d}
+
+/* agency layer */
+html.js body{cursor:auto}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:#8FA68E;color:#16294a}
+/* preloader */
+.pre{display:none}
+html.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:#0f1f38;animation:preout .9s cubic-bezier(.77,0,.18,1) 1.5s forwards}
+.pre .w{display:grid;justify-items:center;gap:10px;overflow:hidden}
+.pre b{font:600 clamp(34px,5vw,56px) "Cormorant Garamond",Georgia,serif;letter-spacing:.18em;color:#F8F6F2;display:block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.7,.1,1) .15s forwards}
+.pre i{display:block;height:1px;width:0;background:#8FA68E;animation:line .9s cubic-bezier(.6,0,.2,1) .5s forwards}
+.pre span{font:600 11px Inter,sans-serif;letter-spacing:.5em;color:#8FA68E;opacity:0;animation:fadein .6s .9s forwards}
+@keyframes preout{to{transform:translateY(-100%);visibility:hidden}}
+@keyframes up{to{transform:none}}
+@keyframes line{to{width:180px}}
+@keyframes fadein{to{opacity:1}}
+/* hero */
+.xh{position:relative;min-height:min(100svh,980px);display:grid;align-items:center;overflow:hidden;padding:120px max(5vw,18px) 72px;margin-top:-77px}
+.xh .glow{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.xh .topo{z-index:1;opacity:.6}
+.xh .in{position:relative;z-index:2;max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,60px);align-items:center}
+.xh h1{font-size:clamp(46px,6.6vw,104px);line-height:1.02}
+.xh .in>div:first-child{container-type:inline-size}
+.xh .rot{font-size:min(1em,8.4cqi)}
+.xh h1 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.xh h1 .wd>span{display:inline-block}
+html.js.motion .xh h1 .wd>span{transform:translateY(110%);animation:up 1s cubic-bezier(.2,.7,.1,1) forwards}
+html.js.motion .xh .fadeup{opacity:0;transform:translateY(24px);animation:fu 1s cubic-bezier(.2,.7,.1,1) forwards}
+@keyframes fu{to{opacity:1;transform:none}}
+.xh .lead{font-size:clamp(17px,1.4vw,20px);max-width:52ch}
+.sphere{position:relative;aspect-ratio:1;width:100%;max-width:560px;justify-self:end}
+.sphere canvas{position:absolute;inset:0;width:100%;height:100%}
+.sphere figcaption{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:13.5px;color:#c4ccd8}
+.sphere figcaption b{color:#8FA68E;font-weight:600}
+.scrolly{position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:12px;color:#c4ccd8;letter-spacing:.08em}
+.scrolly i{width:1px;height:42px;background:linear-gradient(#8FA68E,transparent);animation:sl 2s ease-in-out infinite;transform-origin:top}
+@keyframes sl{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:900px){.xh{min-height:auto;padding-top:110px}.xh .in{grid-template-columns:minmax(0,1fr)}.sphere{justify-self:center;max-width:420px}.scrolly{display:none}}
+.xh.xp h1{font-size:clamp(40px,5vw,78px)}
+.xh.xp .crumb{color:#c4ccd8}
+.xh.xs{min-height:auto;padding-top:160px;padding-bottom:90px}
+.xh.xs h1{font-size:clamp(44px,6vw,92px)}
+.xh .rstack{justify-self:end;width:100%;max-width:440px}
+/* statement */
+.stmt{padding:clamp(90px,12vw,180px) max(5vw,18px)}
+.stmt p{max-width:1180px;margin:0 auto;font:400 clamp(32px,4.4vw,64px)/1.18 "Libre Caslon Display",Georgia,serif;color:#F8F6F2}
+html.js .stmt .w{color:#3a5478;transition:color .5s}
+html.js .stmt .w.on{color:#F8F6F2}
+html.js .stmt .w.s.on{color:#8FA68E;font-style:italic;font-family:"Libre Caslon Text",Georgia,serif}
+.stmt .w.s{color:#8FA68E}
+/* reveal */
+html.js.motion .rv2{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}
+html.js.motion .rv2.in{opacity:1;transform:none}
+/* pinned process */
+.pin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);align-items:start}
+.pin .stick{position:sticky;top:110px}
+.pin .big{font:400 clamp(52px,6.4vw,104px)/1.02 "Libre Caslon Display",Georgia,serif;color:#8FA68E;margin-top:30px;min-height:1.05em;transition:opacity .4s}
+.pin .bar{height:3px;background:#2c4670;border-radius:3px;margin-top:22px;overflow:hidden;max-width:360px}
+.pin .bar i{display:block;height:100%;width:20%;background:#8FA68E;transition:width .6s cubic-bezier(.6,0,.2,1)}
+.psteps{list-style:none;margin:0;padding:0}
+.psteps li{min-height:min(58vh,520px);display:flex;flex-direction:column;justify-content:center;border-top:1px solid #2c4670;opacity:.35;transition:opacity .5s}
+.psteps li.on{opacity:1}
+.psteps .wk{color:#8FA68E;font-weight:600;font-size:14.5px}
+.psteps h3{font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(34px,3.6vw,52px);margin:8px 0 14px}
+.psteps p{font-size:18px;color:#c9d1dc;max-width:52ch}
+@media(max-width:900px){.pin{grid-template-columns:minmax(0,1fr)}.pin .stick{position:static}.pin .big,.pin .bar{display:none}.psteps li{min-height:auto;padding:28px 0;opacity:1}}
+/* horizontal practices */
+.hs-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.hs-nav{display:flex;gap:10px}
+.hs-nav button{width:52px;height:52px;border-radius:50%;border:1.5px solid #3b5579;background:transparent;color:#F8F6F2;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.hs-nav button:hover{background:#F8F6F2;color:#16294a;border-color:#F8F6F2}
+.hs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px max(5vw,18px) 12px;margin:0 calc(-1*max(5vw,18px));scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hcard{flex:none;width:min(360px,80vw);min-height:460px;scroll-snap-align:start;border-radius:26px;padding:28px;display:flex;flex-direction:column;text-decoration:none;position:relative;overflow:hidden;background:#1F365C;border:1px solid #2c4670;transition:transform .5s cubic-bezier(.2,.7,.1,1),border-color .4s}
+.hcard:hover{transform:translateY(-8px);border-color:#8FA68E}
+.hcard.sv{background:#B8A99A;color:#14243d;border-color:#B8A99A}
+.hcard.sv h3{color:#14243d}
+.hcard small{font-weight:600;font-size:13.5px;color:#8FA68E}
+.hcard.sv small{color:#4a3f33}
+.hcard svg.art{width:100%;height:170px;margin:18px 0 6px}
+.hcard h3{font-family:"Libre Caslon Display",Georgia,serif;font-size:30px;line-height:1.1;margin:6px 0 12px}
+.hcard p{color:#c9d1dc;font-size:15.5px}
+.hcard.sv p{color:#2c2a26}
+.hcard .go{margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:10px;font-weight:600}
+.hcard .go svg{transition:transform .3s}.hcard:hover .go svg{transform:translateX(6px)}
+.hcard .art .o{transform-box:fill-box;transform-origin:center;animation:sp 30s linear infinite}
+.hcard:hover .art .o{animation-duration:8s}
+/* track record */
+.tr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.tcard{border-top:1px solid #3b5579;padding-top:26px}
+.tcard .fig{font:400 clamp(56px,6vw,92px)/1 "Libre Caslon Display",Georgia,serif;color:#8FA68E}
+.tcard h3{margin:14px 0 8px}
+.tcard p{color:#c9d1dc}
+.tcard small{display:block;margin-top:14px;color:#9fb0c4;font-size:13.5px}
+@media(max-width:860px){.tr3{grid-template-columns:minmax(0,1fr)}}
+/* closing */
+.close-cta{padding:clamp(90px,12vw,170px) max(5vw,18px) clamp(40px,5vw,60px);text-align:left}
+.close-cta h2{font-size:clamp(48px,8vw,128px);line-height:1;max-width:12ch}
+.close-cta h2 em{font-family:"Libre Caslon Text",Georgia,serif;color:#8FA68E}
+
+/* light, sage bands */
+.lt{--ink:#14243d;--muted:#4f5a6b;--line:#cfc4b7;--card:#F4F0EA;--tint:#efe9e1;--sage-d:#4d684c;background:#E8E1D8;color:#14243d}
+.sg{--ink:#14243d;--muted:#26352c;--line:rgba(20,36,61,.22);--card:rgba(248,246,242,.4);--sage-d:#1F365C;background:#8FA68E;color:#14243d}
+:is(.lt,.sg) :is(h1,h2,h3),:is(.lt,.sg) .proof b,:is(.lt,.sg) .faq summary{color:#1F365C!important}
+:is(.lt,.sg) .kick{color:#4d684c!important}
+.sg .kick{color:#1F365C!important}
+:is(.lt,.sg) .lead{color:#3d4859}
+:is(.lt,.sg) .btn{background:#1F365C;color:#F8F6F2!important;border-color:#1F365C}
+:is(.lt,.sg) .btn.ghost{background:transparent;color:#1F365C!important;border-color:#1F365C}
+.lt .faq{border-top-color:#1F365C}
+.lt .faq summary::after{background:#d9cfc3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%231F365C' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center no-repeat!important}
+.lt .checks li{background:#F4F0EA;border-color:#d8cdbf;color:#14243d}
+.lt .proof span{color:#4f5a6b}
+.lt a:not(.btn){color:#1F365C}
+/* stats */
+.stats{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:0}
+.stats>div{padding:8px 28px 8px 0;border-left:1px solid #cfc4b7;padding-left:28px}
+.stats>div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:400 clamp(48px,5.4vw,84px)/1 "Libre Caslon Display",Georgia,serif;color:#1F365C}
+.stats span{display:block;margin-top:12px;color:#4f5a6b;max-width:24ch}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}.stats>div:first-child{grid-column:1/-1}.stats>div:nth-child(2){border-left:0;padding-left:0}}
+/* comparison */
+.cmp{margin-top:48px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) minmax(0,3fr);border-radius:24px;overflow:hidden}
+.cmp>div{padding:20px 24px;border-bottom:1px solid rgba(20,36,61,.15);font-size:16px}
+.cmp .hd{font:400 22px "Libre Caslon Text",Georgia,serif;padding-top:26px;padding-bottom:22px}
+.cmp .lb{font-weight:600;color:#1F365C;background:rgba(248,246,242,.25)}
+.cmp .us{background:#1F365C;color:#F3F0EA;display:flex;gap:12px;align-items:flex-start}
+.cmp .us.hd{color:#F8F6F2}
+.cmp .th{background:rgba(248,246,242,.45);color:#3a4639;display:flex;gap:12px;align-items:flex-start}
+.cmp svg{flex:none;margin-top:3px}
+.cmp>div:nth-last-child(-n+3){border-bottom:0}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp .hd:not(.us){display:none}.cmp .lb{padding-bottom:6px;background:transparent;border-bottom:0;padding-top:22px}.cmp .th{border-bottom:0;border-radius:14px 14px 0 0}.cmp .us{border-radius:0 0 14px 14px}.cmp .us.hd{display:none}}
+/* room illustration */
+.roomwrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.room{width:100%;height:auto;display:block;border-radius:24px;background:#16294a}
+.room .seatpulse{transform-origin:280px 196px;transform-box:view-box;animation:pulse 3.2s ease-in-out infinite}
+.room .seattag{animation:bob 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(max-width:900px){.roomwrap{grid-template-columns:minmax(0,1fr)}}
+/* founder note */
+.note2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,7fr);gap:clamp(20px,4vw,60px);max-width:1120px;margin:0 auto}
+.note2 .q{font:400 clamp(120px,14vw,220px)/.7 "Libre Caslon Display",Georgia,serif;color:#8FA68E}
+.note2 blockquote{margin:0;font:400 clamp(24px,2.5vw,34px)/1.4 "Libre Caslon Text",Georgia,serif;color:#1F365C}
+.note2 cite{display:block;margin-top:26px;font:600 15px Inter,sans-serif;font-style:normal;color:#4d684c}
+.note2 cite span{display:block;font-weight:400;color:#4f5a6b}
+@media(max-width:760px){.note2{grid-template-columns:minmax(0,1fr)}.note2 .q{line-height:.5}}
+/* industry marquee */
+.imq{display:grid;gap:14px;margin-top:40px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.imq .row{display:flex;width:max-content;gap:14px;animation:tk 60s linear infinite}
+.imq .row.r{animation-direction:reverse;animation-duration:70s}
+.imq span{flex:none;border:1.5px solid #2c4670;border-radius:999px;padding:14px 26px;font:400 20px "Libre Caslon Text",Georgia,serif;color:#F3F0EA;background:#1b3054}
+.imq span.s{border-color:#8FA68E;color:#8FA68E}
+/* faq split */
+.fsplit{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.fsplit .stick{position:sticky;top:110px}
+.fsplit .faq{margin-top:0}
+@media(max-width:900px){.fsplit{grid-template-columns:minmax(0,1fr)}.fsplit .stick{position:static}}
+/* skyline cta */
+.close-cta{position:relative;overflow:hidden;padding-bottom:0}
+.close-cta .wrap{position:relative;z-index:1}
+.close-cta p{font-size:19px;color:#c9d1dc;max-width:46ch;margin-top:22px}
+.sky{display:block;width:100%;height:clamp(220px,28vw,380px);margin-top:clamp(30px,5vw,70px)}
+.sky .tw{animation:tw 5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.05}}
+/* cursor fix on light */
+.policy h2{font-size:clamp(26px,2.6vw,34px)!important;margin:52px 0 14px!important}
+.policy h3{font-family:"Libre Caslon Text",Georgia,serif;font-size:21px;margin:28px 0 8px;color:#F8F6F2}
+.policy .intro2{font:400 clamp(20px,1.8vw,24px)/1.55 "Libre Caslon Text",Georgia,serif;color:#F3F0EA;border-left:2px solid #8FA68E;padding-left:24px;margin-bottom:36px}
+.policy a{color:#8FA68E}
+.policy .div2{border:0;height:1px;background:#2c4670;margin:56px 0}
+.policy .cblock{margin-top:48px;background:#1F365C;border:1px solid #2c4670;border-radius:22px;padding:30px 32px}
+.policy .cblock h2{margin-top:0!important}
+.policy .cblock p{margin:0 0 6px}
+/* cursor */
+.cur,.cur2{display:none}
+@media(pointer:fine){html.js.motion .cur,html.js.motion .cur2{display:block;position:fixed;left:0;top:0;pointer-events:none;z-index:95;border-radius:50%}
+html.js.motion .cur{width:8px;height:8px;margin:-4px 0 0 -4px;background:#8FA68E}
+html.js.motion .cur2{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(143,166,142,.7);transition:width .3s,height .3s,margin .3s,background .3s}
+html.js.motion .cur2.hov{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(143,166,142,.15)}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://ashbornepartners.co.in/#org", "name": "Ashborne Partners", "legalName": "Ashborne Partners Inc.", "url": "https://ashbornepartners.co.in/", "logo": "https://ashbornepartners.co.in/favicon.svg", "image": "https://ashbornepartners.co.in/og-share.png", "description": "Executive search for revenue and go-to-market leaders at AI, SaaS, IT services and consulting firms: CROs, VP Sales, enterprise AEs, client partners, vertical heads, marketing, solutions consulting and RevOps.", "email": "hello@ashbornepartners.co.in", "telephone": "+1-484-869-7721", "address": {"@type": "PostalAddress", "streetAddress": "30 N Gould St Ste N", "addressLocality": "Sheridan", "addressRegion": "WY", "postalCode": "82801", "addressCountry": "US"}, "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}], "knowsAbout": ["Executive search", "Chief Revenue Officer recruiting", "VP Sales recruiting", "Enterprise account executive recruiting", "SaaS go-to-market hiring", "IT services sales leadership recruiting", "Client partner recruiting", "Sales compensation benchmarking"], "sameAs": ["https://www.linkedin.com/company/ashborne-partners-inc/"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Ashborne Partners Insights", "url": "https://ashbornepartners.co.in/insights"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://ashbornepartners.co.in/#org", "name": "Ashborne Partners", "legalName": "Ashborne Partners Inc.", "url": "https://ashbornepartners.co.in/", "logo": "https://ashbornepartners.co.in/favicon.svg", "image": "https://ashbornepartners.co.in/og-share.png", "description": "Executive search for revenue and go-to-market leaders at AI, SaaS, IT services and consulting firms: CROs, VP Sales, enterprise AEs, client partners, vertical heads, marketing, solutions consulting and RevOps.", "email": "hello@ashbornepartners.co.in", "telephone": "+1-201-340-7703", "address": {"@type": "PostalAddress", "streetAddress": "30 N Gould St Ste N", "addressLocality": "Sheridan", "addressRegion": "WY", "postalCode": "82801", "addressCountry": "US"}, "areaServed": [{"@type": "Country", "name": "United States"}, {"@type": "Country", "name": "Canada"}], "knowsAbout": ["Executive search", "Chief Revenue Officer recruiting", "VP Sales recruiting", "Enterprise account executive recruiting", "SaaS go-to-market hiring", "IT services sales leadership recruiting", "Client partner recruiting", "Sales compensation benchmarking"], "sameAs": ["https://www.linkedin.com/company/ashborne-partners-inc/"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Ashborne Partners Insights", "url": "https://ashbornepartners.co.in/insights"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -330,13 +511,13 @@ textarea{min-height:120px;resize:vertical}
 <a class="btn" href="index.html#contact">Start a search</a>
 </nav></div></header>
 <main id="main">
-<section class="band phero"><svg class="topo" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true" data-p="1100" data-o="3"></svg><div class="wrap" style="display:block">
+<section class="xh xs"><canvas class="glow" aria-hidden="true"></canvas><svg class="topo" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true" data-p="1100" data-o="3"></svg><div class="in" style="display:block">
 <p class="crumb"><a href="index.html">Home</a> / Insights</p><h1>Insights</h1><p class="lead">Practical thinking on hiring revenue and go-to-market leaders, for software companies and for IT services and consulting firms.</p></div></section>
-<section class="band" style="padding-top:0"><div class="wrap" style="display:grid;gap:16px"><a class="acard" href="insight-cro-or-vp-sales.html"><div><small>Software and services · 7 min read</small><h3>CRO or VP of Sales: which one does your company need?</h3><p>Two titles that are often used as if they mean the same thing. They do not, and hiring the wrong one costs a year.</p></div><span class="go">Read <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></section>
+<section class="band"><div class="wrap rv2" style="display:grid;gap:16px"><a class="acard" href="insight-cro-or-vp-sales.html"><div><small>Software and services · 7 min read</small><h3>CRO or VP of Sales: which one does your company need?</h3><p>Two titles that are often used as if they mean the same thing. They do not, and hiring the wrong one costs a year.</p></div><span class="go">Read <svg class="ar" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></section>
 <section class="band dark contact" id="contact"><svg class="topo" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true" data-p="300" data-o="4"></svg><div class="wrap">
 <div class="rv"><span class="kick">Contact</span><h2>Start a confidential search</h2>
 <p class="lead">Tell us about the role. We reply within one business day, and the first conversation is about whether we are the right firm for it.</p>
-<ul class="direct"><li><small>Email</small><a href="mailto:hello@ashbornepartners.co.in">hello@ashbornepartners.co.in</a></li><li><small>Phone, US</small><a href="tel:+14848697721">+1 (484) 869-7721</a></li><li><small>Fee</small>A 20% contingency fee. You pay only when you hire.</li></ul></div>
+<ul class="direct"><li><small>Email</small><a href="mailto:hello@ashbornepartners.co.in">hello@ashbornepartners.co.in</a></li><li><small>Phone, US</small><a href="tel:+12013407703">+1 (201) 340-7703</a></li><li><small>Fee</small>A 20% contingency fee. You pay only when you hire.</li></ul></div>
 <form name="contact" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="contact"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
 <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
@@ -350,7 +531,7 @@ textarea{min-height:120px;resize:vertical}
 </form></div></section>
 </main><footer class="ftr"><div class="wrap">
 <div><a class="brand" href="index.html" aria-label="Ashborne Partners home"><b>ASHBORNE</b><span>PARTNERS</span></a>
-<address>Ashborne Partners Inc.<br>30 N Gould St Ste N, Sheridan, WY 82801, USA<br><a href="mailto:hello@ashbornepartners.co.in">hello@ashbornepartners.co.in</a><br><a href="tel:+14848697721">+1 (484) 869-7721</a></address></div>
+<address>Ashborne Partners Inc.<br>30 N Gould St Ste N, Sheridan, WY 82801, USA<br><a href="mailto:hello@ashbornepartners.co.in">hello@ashbornepartners.co.in</a><br><a href="tel:+12013407703">+1 (201) 340-7703</a></address></div>
 <div><h2>Software</h2><ul><li><a href="practice-cro.html">CRO &amp; Revenue Leadership</a></li><li><a href="practice-vp-sales.html">VP Sales &amp; Sales Leadership</a></li><li><a href="practice-enterprise-ae.html">Enterprise AE &amp; Go-To-Market</a></li><li><a href="practice-marketing.html">Marketing Leadership</a></li><li><a href="practice-solutions-consulting.html">Solutions Consulting &amp; Sales Engineering</a></li><li><a href="practice-revops.html">RevOps &amp; Sales Operations</a></li></ul></div>
 <div><h2>Services and advisory</h2><ul><li><a href="practice-it-services.html">IT Services &amp; Consulting</a></li><li><a href="practice-advisory.html">Leadership Advisory</a></li></ul></div>
 <div><h2>Firm</h2><ul><li><a href="index.html#process">How we search</a></li><li><a href="insights.html">Insights</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#contact">Contact</a></li><li><a href="https://www.linkedin.com/company/ashborne-partners-inc/" rel="noopener">LinkedIn</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
@@ -373,7 +554,9 @@ const draw=t=>{ps.forEach((p,i)=>{let d='';for(let x=0;x<=1440;x+=24){const y=11
 draw(0);if(!reduce){new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(svg);const loop=t=>{if(run)draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
 /* rotating role */
 const rot=document.getElementById('rot');
-if(rot&&!reduce){const words=JSON.parse(rot.dataset.words);let wi=0;setInterval(()=>{wi=(wi+1)%words.length;const old=rot.firstElementChild;const n=document.createElement('i');n.textContent=words[wi];n.style.cssText='position:absolute;top:0;left:0;transform:translateY(105%)';rot.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{old.style.transform='translateY(-105%)';n.style.transform='translateY(0)'}));setTimeout(()=>{old.remove();n.style.position=''},800)},2600)}
+const fitw=el=>{el.style.fontSize='';const cw=rot.clientWidth,sw=el.scrollWidth;if(sw>cw)el.style.fontSize=(cw/sw*0.98).toFixed(3)+'em'};
+if(rot){fitw(rot.firstElementChild);addEventListener('resize',()=>fitw(rot.firstElementChild))}
+if(rot&&!reduce){const words=JSON.parse(rot.dataset.words);let wi=0;setInterval(()=>{wi=(wi+1)%words.length;const old=rot.firstElementChild;const n=document.createElement('i');n.textContent=words[wi];n.style.cssText='position:absolute;top:0;left:0;transform:translateY(105%)';rot.appendChild(n);fitw(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{old.style.transform='translateY(-105%)';n.style.transform='translateY(0)'}));setTimeout(()=>{old.remove();n.style.position=''},800)},2600)}
 /* shuffling stacks */
 function stack(el,sel,dy,every){const cs=[...el.querySelectorAll(sel)];let top=0;const lay=()=>cs.forEach((c,i)=>{const k=(i-top+cs.length)%cs.length;c.style.zIndex=20-k;c.style.opacity=k>2?0:1;c.style.transform=k===cs.length-1&&cs.length>3?`translateY(-30px) scale(.9)`:`translateY(${k*dy}px) scale(${1-k*.05}) rotate(${k?(k%2?2.2:-2.2):0}deg)`;c.setAttribute('aria-hidden',k?'true':'false')});lay();if(!reduce){let t=setInterval(()=>{top=(top+1)%cs.length;lay()},every);el.addEventListener('mouseenter',()=>clearInterval(t));el.addEventListener('mouseleave',()=>{t=setInterval(()=>{top=(top+1)%cs.length;lay()},every)})}}
 for(const d of document.querySelectorAll('.deck'))stack(d,'.pcard',24,3000);
@@ -383,6 +566,55 @@ for(const tl of document.querySelectorAll('[role=tablist]')){const bs=[...tl.que
 /* form in preview */
 const form=document.querySelector('form[name=contact]');
 if(form&&!/ashbornepartners\./.test(location.hostname)){form.addEventListener('submit',e=>{e.preventDefault();form.querySelector('.formnote').textContent='This is a preview, so nothing was sent. On the live site this form goes straight to the Ashborne team.'})}
+}
+</script><script>
+{
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(motion)document.documentElement.classList.add('motion');
+const pre=document.querySelector('.pre');if(pre)setTimeout(()=>pre.remove(),2600);
+/* split headline */
+const h1=document.querySelector('.xh h1');
+if(h1&&motion){let d=pre?1.35:.1;const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(p=>{if(!p.trim()){f.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='wd';const i=document.createElement('span');i.textContent=p;i.style.animationDelay=(d+=.07).toFixed(2)+'s';w.appendChild(i);f.appendChild(w)});n.replaceChild(f,c)}else if(c.nodeType===1&&!c.classList.contains('rot')){walk(c)}else if(c.classList&&c.classList.contains('rot')){c.classList.add('fadeup');c.style.animationDelay=(d+.15).toFixed(2)+'s'}}};walk(h1);
+document.querySelectorAll('.xh .fadeup:not(.rot)').forEach((e,k)=>e.style.animationDelay=(d+.25+k*.12).toFixed(2)+'s')}
+/* glow gradient */
+const g=document.querySelector('canvas.glow');
+if(g){const c=g.getContext('2d');let W,H;const fit=()=>{const r=g.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;g.width=W*q;g.height=H*q;c.setTransform(q,0,0,q,0,0)};new ResizeObserver(fit).observe(g);fit();
+const blobs=[[.78,.35,.55,'143,166,142',.38],[.15,.85,.6,'184,169,154',.18],[.55,.1,.5,'47,84,140',.55],[.95,.9,.45,'143,166,142',.2]];
+const draw=t=>{c.fillStyle='#16294a';c.fillRect(0,0,W,H);blobs.forEach((b,i)=>{const x=(b[0]+Math.sin(t*.00011+i*1.7)*.07)*W,y=(b[1]+Math.cos(t*.00009+i)*.08)*H,r=b[2]*Math.max(W,H);const gr=c.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${b[3]},${b[4]})`);gr.addColorStop(1,`rgba(${b[3]},0)`);c.fillStyle=gr;c.fillRect(0,0,W,H)})};
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(g);draw(0);if(motion){const L=t=>{if(on)draw(t);requestAnimationFrame(L)};requestAnimationFrame(L)}}
+/* talent sphere */
+const sc=document.querySelector('.sphere canvas');
+if(sc){const c=sc.getContext('2d');let W,H;const fit=()=>{const r=sc.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;sc.width=W*q;sc.height=H*q;c.setTransform(q,0,0,q,0,0)};new ResizeObserver(fit).observe(sc);fit();
+const N=520,P=[];const ga=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=ga*i;P.push([Math.cos(t)*r,y,Math.sin(t)*r,0])}
+const pick=[37,151,288,402,463,95,330];pick.forEach((k,j)=>P[k][3]=j<3?2:1);
+let rx=.35,ry=0,mx=0,my=0,tx=0,ty=0;sc.parentElement.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5);my=((e.clientY-r.top)/r.height-.5)});sc.parentElement.addEventListener('pointerleave',()=>{mx=0;my=0});
+const draw=t=>{tx+=(mx-tx)*.05;ty+=(my-ty)*.05;ry=t*.00012+tx*1.2;const ax=rx+ty*.8;c.clearRect(0,0,W,H);const R=Math.min(W,H)*.4,cx=W/2,cy=H/2-6;
+c.strokeStyle='rgba(143,166,142,.22)';c.lineWidth=1;c.beginPath();c.ellipse(cx,cy,R*1.18,R*.34,-.25,0,6.283);c.stroke();
+const S=Math.sin(ry),C=Math.cos(ry),Sx=Math.sin(ax),Cx=Math.cos(ax);const pr=[];
+for(const p of P){let x=p[0]*C-p[2]*S,z=p[0]*S+p[2]*C,y=p[1]*Cx-z*Sx;z=p[1]*Sx+z*Cx;const k=2.6/(2.6+z);pr.push([cx+x*R*k,cy+y*R*k,z,p[3],k])}
+const hi=pr.filter(p=>p[3]===2);c.strokeStyle='rgba(143,166,142,.55)';c.lineWidth=1.2;c.beginPath();hi.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.stroke();
+pr.sort((a,b)=>b[2]-a[2]);for(const p of pr){const d=(1-p[2])/2;if(p[3]){const pulse=p[3]===2?(Math.sin(t*.003+p[0])*.5+.5):0;c.fillStyle=p[3]===2?'#8FA68E':'rgba(184,169,154,.9)';c.globalAlpha=.4+d*.6;c.beginPath();c.arc(p[0],p[1],(p[3]===2?4.2:3)*p[4],0,6.283);c.fill();if(p[3]===2){c.strokeStyle='rgba(143,166,142,'+(.5*(1-pulse))+')';c.beginPath();c.arc(p[0],p[1],(7+pulse*10)*p[4],0,6.283);c.stroke()}}else{c.fillStyle='#F3F0EA';c.globalAlpha=.08+d*.55;c.beginPath();c.arc(p[0],p[1],1.15*p[4]+d*.5,0,6.283);c.fill()}}c.globalAlpha=1};
+let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe(sc);draw(0);if(motion){const L=t=>{if(on)draw(t);requestAnimationFrame(L)};requestAnimationFrame(L)}}
+/* scroll-lit statement */
+const st=document.querySelector('.stmt p');
+if(st){const ws=[...st.querySelectorAll('.w')];const upd=()=>{const r=st.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(p*ws.length*1.15);ws.forEach((w,i)=>w.classList.toggle('on',i<n))};addEventListener('scroll',upd,{passive:true});upd()}
+/* reveal */
+const rs=document.querySelectorAll('.rv2');if(rs.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});rs.forEach(r=>io.observe(r));setTimeout(()=>rs.forEach(r=>{if(r.getBoundingClientRect().top<innerHeight)r.classList.add('in')}),300)}
+/* pinned process */
+const pl=document.querySelectorAll('.psteps li'),big=document.querySelector('.pin .big'),bar=document.querySelector('.pin .bar i');
+if(pl.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pl.forEach(l=>l.classList.remove('on'));e.target.classList.add('on');const i=[...pl].indexOf(e.target);if(big){big.style.opacity=0;setTimeout(()=>{big.textContent=e.target.dataset.big;big.style.opacity=1},200)}if(bar)bar.style.width=((i+1)/pl.length*100)+'%'}}),{rootMargin:'-45% 0px -45% 0px'});pl.forEach(l=>io.observe(l));pl[0].classList.add('on')}
+/* horizontal scroller buttons */
+for(const nav of document.querySelectorAll('.hs-nav')){const hs=document.getElementById(nav.dataset.for);nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>hs.scrollBy({left:(b.dataset.d==='1'?1:-1)*Math.min(400,hs.clientWidth*.8),behavior:'smooth'})));hs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')hs.scrollBy({left:380,behavior:'smooth'});if(e.key==='ArrowLeft')hs.scrollBy({left:-380,behavior:'smooth'})})}
+
+/* count up */
+const cs=document.querySelectorAll('[data-count]');
+if(cs.length&&motion){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(step)};el.textContent='0'+suf;requestAnimationFrame(step)}),{threshold:.6});cs.forEach(c=>io.observe(c))}
+/* magnetic buttons + cursor */
+if(motion&&matchMedia('(pointer:fine)').matches){
+for(const b of document.querySelectorAll('.btn')){b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')}
+const a=document.createElement('div');a.className='cur';const o=document.createElement('div');o.className='cur2';document.body.append(a,o);let x=-100,y=-100,X=-100,Y=-100;
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;a.style.transform=`translate(${x}px,${y}px)`;o.classList.toggle('hov',!!e.target.closest('a,button,summary,.sphere'))});
+const L=()=>{X+=(x-X)*.16;Y+=(y-Y)*.16;o.style.transform=`translate(${X}px,${Y}px)`;requestAnimationFrame(L)};L()}
 }
 </script>
 </body></html>
